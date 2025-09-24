@@ -1,0 +1,33 @@
+{% extends 'announcements/base.html' %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">{{ announcement.title }}</h2>
+
+    <div class="p-4 rounded shadow-sm" style="background-color: #fff9db;">
+        <p id="short" style="margin: 0;">
+            {{ announcement.content|truncatechars:100 }}
+            <button class="btn btn-sm btn-pink ms-2" onclick="toggle()">Read more</button>
+        </p>
+
+        <p id="full" style="display: none; margin: 0;">
+            {{ announcement.content }}
+            <button class="btn btn-sm btn-pink ms-2" onclick="toggle()">Show less</button>
+        </p>
+    </div>
+
+    <a href="{% url 'announcement_list' %}" class="btn btn-outline-secondary mt-4">← Back to Announcements</a>
+
+    <script>
+        function toggle() {
+            const shortText = document.getElementById("short");
+            const fullText = document.getElementById("full");
+
+            const isShortHidden = shortText.style.display === "none";
+
+            shortText.style.display = isShortHidden ? "block" : "none";
+            fullText.style.display = isShortHidden ? "none" : "block";
+        }
+    </script>
+{% endblock %}
